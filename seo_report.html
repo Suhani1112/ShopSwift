@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO &amp; Email Campaign Report | ShopSwift Sports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --primary:#6366f1; --bg-dark:#0f172a; --bg-card:#1e293b; --text-primary:#f1f5f9; --text-secondary:#94a3b8; --border:#334155; --gradient-1:linear-gradient(135deg,#6366f1,#ec4899); --radius:16px; }
+        *{margin:0;padding:0;box-sizing:border-box;} body{font-family:'Inter',sans-serif;background:var(--bg-dark);color:var(--text-primary);padding:32px 20px;} 
+        .container{max-width:900px;margin:0 auto;}
+        h1{font-size:2rem;font-weight:800;margin-bottom:8px;background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+        .subtitle{color:var(--text-secondary);margin-bottom:32px;font-size:1rem;}
+        .section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:20px;}
+        .section h2{font-size:1.2rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+        .section h2 i{color:var(--primary);}
+        table{width:100%;border-collapse:collapse;margin-bottom:12px;}
+        th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);font-size:0.9rem;}
+        th{color:var(--primary);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;}
+        td{color:var(--text-secondary);}
+        .tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:0.75rem;font-weight:700;}
+        .tag-green{background:rgba(16,185,129,0.15);color:#10b981;}
+        .tag-blue{background:rgba(99,102,241,0.15);color:#6366f1;}
+        .tag-yellow{background:rgba(245,158,11,0.15);color:#f59e0b;}
+        code{background:var(--bg-dark);padding:2px 8px;border-radius:4px;font-size:0.8rem;color:#f59e0b;}
+        .checklist li{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:0.9rem;color:var(--text-secondary);}
+        .checklist li i{color:#10b981;margin-top:3px;}
+        a{color:var(--primary);}
+        .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-weight:600;font-size:0.9rem;margin-bottom:20px;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Product Page</a>
+        <h1>SEO &amp; Email Campaign Report</h1>
+        <p class="subtitle">Documentation of SEO techniques and email marketing workflow used in Assignment 4</p>
+
+        <div class="section">
+            <h2><i class="fas fa-search"></i> On-Page SEO Techniques Applied</h2>
+            <table>
+                <tr><th>Technique</th><th>Implementation</th><th>Status</th></tr>
+                <tr><td>Title Tag</td><td><code>&lt;title&gt;Pro Running Shoes X9 - Lightweight Marathon Shoes | ShopSwift Sports&lt;/title&gt;</code></td><td><span class="tag tag-green">Done</span></td></tr>
+                <tr><td>Meta Description</td><td>155-char compelling description with keywords and CTA</td><td><span class="tag tag-green">Done</span></td></tr>
+                <tr><td>Meta Keywords</td><td>Relevant sports &amp; product keywords included</td><td><span class="tag tag-green">Done</span></td></tr>
+                <tr><td>Single H1</td><td>One <code>&lt;h1&gt;</code> for product name, proper heading hierarchy</td><td><span class="tag tag-green">Done</span></td></tr>
+                <tr><td>Semantic HTML5</td><td><code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;nav&gt;</code></td><td><span class="tag tag-green">Done</span></td></tr>
+                <tr><td>Canonical URL</td><td><code>&lt;link rel="canonical"&gt;</code> to prevent duplicate content</td><td><span class="tag tag-green">Done</span></td></tr>
+                <tr><td>Open Graph Tags</td><td>og:title, og:description, og:type, og:url for social sharing</td><td><span class="tag tag-green">Done</span></td></tr>
+                <tr><td>Twitter Card</td><td>twitter:card, twitter:title, twitter:description</td><td><span class="tag tag-green">Done</span></td></tr>
+                <tr><td>JSON-LD Schema</td><td>Product schema with price, rating, availability, brand</td><td><span class="tag tag-green">Done</span></td></tr>
+                <tr><td>Breadcrumb Nav</td><td>Hierarchical breadcrumb for better crawlability</td><td><span class="tag tag-green">Done</span></td></tr>
+                <tr><td>ARIA Labels</td><td>Accessibility attributes on interactive sections</td><td><span class="tag tag-green">Done</span></td></tr>
+                <tr><td>Internal Linking</td><td>Links to categories and related products</td><td><span class="tag tag-green">Done</span></td></tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-envelope"></i> Email Marketing Campaign Workflow</h2>
+            <p style="color:var(--text-secondary);margin-bottom:16px;">Using <strong>Mailchimp / Sendinblue</strong>, the following automated email workflow would be configured:</p>
+            <table>
+                <tr><th>Step</th><th>Action</th><th>Timing</th><th>Type</th></tr>
+                <tr><td>1</td><td>User subscribes via newsletter form on product page</td><td>Day 0</td><td><span class="tag tag-blue">Trigger</span></td></tr>
+                <tr><td>2</td><td>Welcome email with 10% discount code sent automatically</td><td>Day 0</td><td><span class="tag tag-green">Automated</span></td></tr>
+                <tr><td>3</td><td>Product recommendation email based on sport preferences</td><td>Day 3</td><td><span class="tag tag-green">Automated</span></td></tr>
+                <tr><td>4</td><td>Promotional email with seasonal sports sale offers</td><td>Day 7</td><td><span class="tag tag-yellow">Campaign</span></td></tr>
+                <tr><td>5</td><td>Track open rates, click rates, and conversions</td><td>Ongoing</td><td><span class="tag tag-blue">Analytics</span></td></tr>
+                <tr><td>6</td><td>Re-target engaged users with personalized offers</td><td>Day 14</td><td><span class="tag tag-green">Automated</span></td></tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-chart-bar"></i> SEO Checklist Summary</h2>
+            <ul class="checklist">
+                <li><i class="fas fa-check-circle"></i> Title tag is under 60 characters with primary keyword</li>
+                <li><i class="fas fa-check-circle"></i> Meta description is 150-160 characters with CTA</li>
+                <li><i class="fas fa-check-circle"></i> Only one H1 tag on the page</li>
+                <li><i class="fas fa-check-circle"></i> Proper heading hierarchy (H1 &gt; H2 &gt; H3)</li>
+                <li><i class="fas fa-check-circle"></i> Semantic HTML5 elements used throughout</li>
+                <li><i class="fas fa-check-circle"></i> JSON-LD structured data for rich snippets in Google</li>
+                <li><i class="fas fa-check-circle"></i> Open Graph and Twitter Card meta tags for social SEO</li>
+                <li><i class="fas fa-check-circle"></i> Canonical URL set to prevent duplicate content</li>
+                <li><i class="fas fa-check-circle"></i> Mobile responsive design (viewport meta tag)</li>
+                <li><i class="fas fa-check-circle"></i> Fast-loading design with minimal external resources</li>
+                <li><i class="fas fa-check-circle"></i> Accessibility features (ARIA labels, alt descriptions)</li>
+                <li><i class="fas fa-check-circle"></i> Email signup form captures subscribers for marketing</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-tools"></i> Tools Used / Referenced</h2>
+            <table>
+                <tr><th>Tool</th><th>Purpose</th></tr>
+                <tr><td>Google Search Console</td><td>Submit sitemap, monitor indexing, check search performance</td></tr>
+                <tr><td>Google PageSpeed Insights</td><td>Test page load speed and Core Web Vitals</td></tr>
+                <tr><td>Schema.org Validator</td><td>Validate JSON-LD structured data markup</td></tr>
+                <tr><td>Mailchimp / Sendinblue</td><td>Email campaign creation, automation, and analytics</td></tr>
+                <tr><td>Facebook Debugger</td><td>Preview Open Graph tags for social sharing</td></tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

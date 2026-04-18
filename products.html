@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - ShopSwift Sports</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fas fa-basketball"></i> ShopSwift Sports</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="product-detail.html">Featured</a></li>
+                <li><a href="bmc.html">About / BMC</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-icon cart-icon" title="Cart"><i class="fas fa-shopping-cart"></i><span class="cart-badge" id="cartCount">0</span></a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <main class="catalog-page">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><h3><i class="fas fa-sliders-h"></i> Filters</h3><button class="clear-btn" id="clearFilters">Clear All</button></div>
+            <div class="filter-group">
+                <h4>Search</h4>
+                <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Search products..."></div>
+            </div>
+            <div class="filter-group"><h4>Category</h4><div class="filter-options" id="categoryFilters"></div></div>
+            <div class="filter-group">
+                <h4>Price Range</h4>
+                <div class="price-range">
+                    <input type="range" id="priceRange" min="0" max="50000" value="50000" step="500">
+                    <div class="price-labels"><span>&#8377;0</span><span id="priceValue">&#8377;50,000</span></div>
+                </div>
+            </div>
+            <div class="filter-group">
+                <h4>Sort By</h4>
+                <select id="sortSelect">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name-az">Name: A to Z</option>
+                    <option value="name-za">Name: Z to A</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+            </div>
+        </aside>
+        <section class="products-area">
+            <div class="catalog-header"><span class="result-count" id="resultCount">Showing 0 products</span></div>
+            <div class="catalog-grid" id="productsGrid"></div>
+            <div class="no-results" id="noResults" style="display:none;"><i class="fas fa-search"></i><h3>No products found</h3><p>Try adjusting your search or filter criteria</p></div>
+        </section>
+    </main>
+
+    <button class="mobile-filter-btn" id="mobileFilterBtn"><i class="fas fa-filter"></i> Filters</button>
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Done!</span></div>
+
+    <script src="script.js"></script>
+    <script>
+        renderCatalogPage();
+        document.getElementById('mobileMenuBtn').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('active');});
+        document.getElementById('mobileFilterBtn').addEventListener('click',()=>{document.getElementById('sidebar').classList.toggle('active');});
+    </script>
+</body>
+</html>

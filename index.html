@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSwift Sports - Your Ultimate Sports Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Shared Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fas fa-basketball"></i> ShopSwift Sports</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="product-detail.html">Featured</a></li>
+                <li><a href="bmc.html">About / BMC</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="products.html" class="nav-icon" title="Search"><i class="fas fa-search"></i></a>
+                <a href="cart.html" class="nav-icon cart-icon" title="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-shapes"><div class="shape shape-1"></div><div class="shape shape-2"></div><div class="shape shape-3"></div></div>
+        <div class="hero-content">
+            <span class="hero-badge">&#127941; Sports Season 2026</span>
+            <h1>Gear Up for <span class="gradient-text">Every Sport</span></h1>
+            <p>Premium sports equipment, footwear, and accessories for athletes of every level. Play harder, train smarter.</p>
+            <div class="hero-buttons">
+                <a href="products.html" class="btn btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+                <a href="#categories" class="btn btn-outline">Browse Sports</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><span class="stat-number">5K+</span><span class="stat-label">Sports Gear</span></div>
+                <div class="stat"><span class="stat-number">30K+</span><span class="stat-label">Athletes</span></div>
+                <div class="stat"><span class="stat-number">99%</span><span class="stat-label">Satisfaction</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-banner">
+        <div class="marquee-content">
+            <span>&#128640; Free Shipping on Orders Above &#8377;999</span>
+            <span>&#127942; Official Licensed Sports Gear</span>
+            <span>&#128274; 100% Authentic Products</span>
+            <span>&#128230; Easy 30-Day Returns</span>
+            <span>&#127941; Flat 20% Off - Use Code: SPORT20</span>
+            <span>&#128640; Free Shipping on Orders Above &#8377;999</span>
+            <span>&#127942; Official Licensed Sports Gear</span>
+            <span>&#128274; 100% Authentic Products</span>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Browse</span>
+                <h2>Shop by Sport</h2>
+                <p>Find the perfect gear for your favorite sport</p>
+            </div>
+            <div class="categories-grid">
+                <a href="products.html" class="category-card" style="--accent:#ef4444;"><div class="category-icon"><i class="fas fa-shoe-prints"></i></div><h3>Running</h3><p>120+ Products</p></a>
+                <a href="products.html" class="category-card" style="--accent:#f59e0b;"><div class="category-icon"><i class="fas fa-baseball-bat-ball"></i></div><h3>Cricket</h3><p>180+ Products</p></a>
+                <a href="products.html" class="category-card" style="--accent:#10b981;"><div class="category-icon"><i class="fas fa-futbol"></i></div><h3>Football</h3><p>150+ Products</p></a>
+                <a href="products.html" class="category-card" style="--accent:#6366f1;"><div class="category-icon"><i class="fas fa-dumbbell"></i></div><h3>Gym &amp; Fitness</h3><p>200+ Products</p></a>
+                <a href="products.html" class="category-card" style="--accent:#ec4899;"><div class="category-icon"><i class="fas fa-table-tennis-paddle-ball"></i></div><h3>Badminton</h3><p>90+ Products</p></a>
+                <a href="products.html" class="category-card" style="--accent:#8b5cf6;"><div class="category-icon"><i class="fas fa-person-swimming"></i></div><h3>Swimming</h3><p>75+ Products</p></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Featured</span>
+                <h2>Trending Sports Gear</h2>
+                <p>Top-rated equipment chosen by athletes</p>
+            </div>
+            <div class="home-products-grid" id="homeProducts"></div>
+            <div style="text-align:center;margin-top:32px;">
+                <a href="products.html" class="btn btn-primary">View All Products <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Banner -->
+    <section class="deals-section" id="deals">
+        <div class="container">
+            <div class="deals-banner">
+                <div class="deals-content">
+                    <span class="deals-tag">&#128293; Limited Time Offer</span>
+                    <h2>Sports Mega Sale - Up to 60% Off!</h2>
+                    <p>Unbeatable deals on running shoes, cricket bats, footballs, gym equipment, and more!</p>
+                    <div class="countdown">
+                        <div class="countdown-item"><span class="countdown-number" id="days">02</span><span class="countdown-label">Days</span></div>
+                        <div class="countdown-item"><span class="countdown-number" id="hours">14</span><span class="countdown-label">Hours</span></div>
+                        <div class="countdown-item"><span class="countdown-number" id="minutes">36</span><span class="countdown-label">Minutes</span></div>
+                        <div class="countdown-item"><span class="countdown-number" id="seconds">52</span><span class="countdown-label">Seconds</span></div>
+                    </div>
+                    <a href="products.html" class="btn btn-primary">Grab the Deals <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-truck"></i></div><h3>Free Shipping</h3><p>On orders above &#8377;999</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-medal"></i></div><h3>100% Authentic</h3><p>Genuine sports brands only</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-undo"></i></div><h3>Easy Returns</h3><p>30-day return policy</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-headset"></i></div><h3>Expert Support</h3><p>Sports gear specialists</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-card">
+                <h2>Join the Athletes' Club</h2>
+                <p>Subscribe for exclusive sports deals, training tips, and new gear launches.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-basketball"></i> ShopSwift Sports</h3>
+                    <p>India's top destination for premium sports equipment, shoes, and athletic gear at the best prices.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="cart.html">Cart</a></li><li><a href="bmc.html">Business Model</a></li></ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Sports</h4>
+                    <ul><li><a href="products.html">Running</a></li><li><a href="products.html">Cricket</a></li><li><a href="products.html">Football</a></li><li><a href="products.html">Gym &amp; Fitness</a></li></ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Sports Lane, Pune</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> support@shopswiftsports.in</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 ShopSwift Sports. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Done!</span></div>
+    <script src="script.js"></script>
+    <script>
+        // Render 8 featured products on home
+        renderHomeProducts();
+        // Countdown
+        (function(){const e=new Date();e.setDate(e.getDate()+2);e.setHours(e.getHours()+14);setInterval(()=>{const n=e-new Date(),d=Math.floor(n/864e5),h=Math.floor(n%864e5/36e5),m=Math.floor(n%36e5/6e4),s=Math.floor(n%6e4/1e3);document.getElementById('days').textContent=String(d).padStart(2,'0');document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0');},1000);})();
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});});});
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('active');});
+        // Navbar scroll
+        window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);});
+        // Newsletter
+        document.getElementById('newsletterForm').addEventListener('submit',e=>{e.preventDefault();showToast('Welcome to the Athletes\' Club! 🏆');e.target.reset();});
+    </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ShopSwift Sports</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fas fa-basketball"></i> ShopSwift Sports</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="product-detail.html">Featured</a></li>
+                <li><a href="bmc.html">About / BMC</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-icon cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-badge" id="cartCount">0</span></a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Steps Indicator -->
+    <div class="steps-bar">
+        <div class="steps-indicator">
+            <div class="step-ind done" id="s1Ind"><span>1</span> Cart</div>
+            <div class="step-line-h"></div>
+            <div class="step-ind active" id="s2Ind"><span>2</span> Shipping</div>
+            <div class="step-line-h"></div>
+            <div class="step-ind" id="s3Ind"><span>3</span> Payment</div>
+            <div class="step-line-h"></div>
+            <div class="step-ind" id="s4Ind"><span>4</span> Done</div>
+        </div>
+    </div>
+
+    <main class="container" style="padding-bottom:60px;">
+        <!-- Step 2: Shipping -->
+        <section class="checkout-step active" id="step2">
+            <div class="checkout-grid">
+                <form class="checkout-form" id="checkoutForm">
+                    <div class="form-section"><h2><i class="fas fa-user"></i> Personal Details</h2>
+                        <div class="form-row"><div class="form-group"><label>Full Name</label><input type="text" id="fullName" required placeholder="Your name"></div><div class="form-group"><label>Email</label><input type="email" id="email" required placeholder="you@email.com"></div></div>
+                        <div class="form-row"><div class="form-group"><label>Phone</label><input type="tel" id="phone" required placeholder="+91 98765 43210"></div><div class="form-group"><label>City</label><input type="text" id="city" required placeholder="Pune"></div></div>
+                    </div>
+                    <div class="form-section"><h2><i class="fas fa-map-marker-alt"></i> Shipping Address</h2>
+                        <div class="form-group full"><label>Address</label><textarea id="address" required placeholder="House No, Street, Landmark"></textarea></div>
+                        <div class="form-row"><div class="form-group"><label>State</label><input type="text" id="state" required placeholder="Maharashtra"></div><div class="form-group"><label>PIN Code</label><input type="text" id="pin" required placeholder="411001"></div></div>
+                    </div>
+                    <div class="form-actions-row">
+                        <a href="cart.html" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Cart</a>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Continue to Payment</button>
+                    </div>
+                </form>
+                <div class="order-review-side">
+                    <div class="sidebar-card"><h3>Order Review</h3><div id="orderItems"></div>
+                        <div class="sum-row"><span>Subtotal</span><span id="cSub">&#8377;0</span></div>
+                        <div class="sum-row"><span>Shipping</span><span id="cShip">FREE</span></div>
+                        <div class="sum-row"><span>Tax (18%)</span><span id="cTax">&#8377;0</span></div>
+                        <div class="sum-row total"><span>Total</span><span id="cTotal">&#8377;0</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: Payment -->
+        <section class="checkout-step" id="step3">
+            <div class="payment-container">
+                <h2><i class="fas fa-credit-card"></i> Select Payment Method</h2>
+                <div class="payment-options">
+                    <label class="payment-option selected"><input type="radio" name="pay" value="paypal" checked><div class="pay-body"><i class="fab fa-paypal" style="color:#003087;font-size:2rem;"></i><div><strong>PayPal Sandbox</strong><p>Pay securely via PayPal test environment</p></div></div></label>
+                    <label class="payment-option"><input type="radio" name="pay" value="card"><div class="pay-body"><i class="fas fa-credit-card" style="color:#6366f1;font-size:1.8rem;"></i><div><strong>Credit / Debit Card</strong><p>Visa, MasterCard, RuPay</p></div></div></label>
+                    <label class="payment-option"><input type="radio" name="pay" value="upi"><div class="pay-body"><i class="fas fa-mobile-screen" style="color:#10b981;font-size:1.8rem;"></i><div><strong>UPI</strong><p>Google Pay, PhonePe, Paytm</p></div></div></label>
+                </div>
+                <div class="sidebar-card" style="margin-top:20px;"><div class="sum-row total"><span>Total Amount</span><span id="payTotal">&#8377;0</span></div></div>
+                <div class="form-actions-row" style="margin-top:20px;">
+                    <button class="btn btn-outline" onclick="goStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button class="btn-paypal" id="payBtn" onclick="processPayment()"><i class="fab fa-paypal"></i> Pay with PayPal</button>
+                </div>
+            </div>
+            <!-- Payment Modal -->
+            <div class="modal-overlay" id="paypalModal">
+                <div class="modal-card">
+                    <div class="paypal-logo"><i class="fab fa-paypal"></i> PayPal</div>
+                    <div class="processing-anim"><div class="spinner"></div><p id="processingText">Connecting to PayPal Sandbox...</p></div>
+                    <div class="sandbox-notice"><i class="fas fa-flask"></i> Sandbox / Test Mode</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4: Confirmation -->
+        <section class="checkout-step" id="step4">
+            <div class="conf-card">
+                <div class="conf-icon"><i class="fas fa-check-circle"></i></div>
+                <h2>Payment Successful!</h2>
+                <p class="conf-sub">Your order has been placed successfully via PayPal Sandbox.</p>
+                <div class="conf-details" id="confDetails"></div>
+                <a href="index.html" class="btn btn-primary" onclick="sessionStorage.clear();"><i class="fas fa-home"></i> Back to Home</a>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Done!</span></div>
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('active');});
+        renderCheckoutOrderReview();
+        // Shipping form -> Payment
+        document.getElementById('checkoutForm').addEventListener('submit',e=>{e.preventDefault();goStep(3);});
+        // Payment options
+        document.querySelectorAll('.payment-option').forEach(opt=>{opt.addEventListener('click',()=>{document.querySelectorAll('.payment-option').forEach(o=>o.classList.remove('selected'));opt.classList.add('selected');opt.querySelector('input').checked=true;const v=opt.querySelector('input').value;const b=document.getElementById('payBtn');if(v==='paypal'){b.innerHTML='<i class="fab fa-paypal"></i> Pay with PayPal';b.className='btn-paypal';}else if(v==='card'){b.innerHTML='<i class="fas fa-credit-card"></i> Pay with Card';b.className='btn btn-primary';}else{b.innerHTML='<i class="fas fa-mobile-screen"></i> Pay via UPI';b.className='btn btn-primary';}});});
+
+        function goStep(n){
+            document.querySelectorAll('.checkout-step').forEach(s=>s.classList.remove('active'));
+            document.getElementById('step'+n).classList.add('active');
+            ['s1Ind','s2Ind','s3Ind','s4Ind'].forEach((id,i)=>{const el=document.getElementById(id);el.classList.remove('active','done');if(i+1<n)el.classList.add('done');else if(i+1===n)el.classList.add('active');});
+            window.scrollTo({top:0,behavior:'smooth'});
+        }
+
+        function processPayment(){
+            const modal=document.getElementById('paypalModal');const txt=document.getElementById('processingText');
+            modal.classList.add('active');
+            const steps=[{msg:"Connecting to PayPal Sandbox...",d:1200},{msg:"Authenticating merchant...",d:1000},{msg:"Processing payment of "+document.getElementById('payTotal').textContent+"...",d:1500},{msg:"Payment authorized! Finalizing...",d:1000}];
+            let i=0;function next(){if(i<steps.length){txt.textContent=steps[i].msg;setTimeout(()=>{i++;next();},steps[i].d);}else{modal.classList.remove('active');showConfirmation();}}next();
+        }
+
+        function showConfirmation(){
+            const txn='TXN'+Date.now().toString().slice(-10);const ord='ORD-'+Math.random().toString(36).substring(2,8).toUpperCase();
+            const cart=getCart();const t=getCartTotal();
+            document.getElementById('confDetails').innerHTML=`
+                <div class="cd-row"><span>Order ID</span><span>${ord}</span></div>
+                <div class="cd-row"><span>Transaction ID</span><span>${txn}</span></div>
+                <div class="cd-row"><span>Payment</span><span>PayPal Sandbox</span></div>
+                <div class="cd-row"><span>Customer</span><span>${document.getElementById('fullName').value}</span></div>
+                <div class="cd-row"><span>Email</span><span>${document.getElementById('email').value}</span></div>
+                <div class="cd-row"><span>Ship To</span><span>${document.getElementById('city').value}, ${document.getElementById('state').value}</span></div>
+                <div class="cd-row"><span>Items</span><span>${cart.map(i=>i.name+' x'+i.qty).join(', ')}</span></div>
+                <div class="cd-row"><span>Subtotal</span><span>&#8377;${t.subtotal.toLocaleString('en-IN')}</span></div>
+                <div class="cd-row"><span>Tax</span><span>&#8377;${t.tax.toLocaleString('en-IN')}</span></div>
+                <div class="cd-row total"><span>Total Paid</span><span>&#8377;${t.total.toLocaleString('en-IN')}</span></div>`;
+            goStep(4);
+            sessionStorage.removeItem('shopswift_cart');updateCartBadge();
+        }
+    </script>
+</body>
+</html>
